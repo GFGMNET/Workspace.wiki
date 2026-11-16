@@ -15,9 +15,9 @@ This is every requirement for Project Workspace, in the order it was raised. It 
 | R5 | No database: pure files, easy to copy and move | ✅ v0.1 | |
 | R6 | Graphical interface | ✅ v0.1 | |
 | R7 | Dark mode (light / dark / follow Windows) | ✅ v0.1 | |
-| R9 | UI follows the accepted mockup | ✅ accepted 2026-11-16 | #2 |
-| R8 | The original example YAML works as written (incl. typos `knowlege`, `skils` and shifted indentation) | ✅ (read leniently, with a warning) | #8 |
-| R10 | Full YAML support (anchors, aliases, merge keys, several documents, …) | ✅ | #12 |
+| R9 | UI follows the accepted mockup | ✅ accepted 2026-11-16 | [#2](https://github.com/GFGMNET/Workspace/issues/2) |
+| R8 | The original example YAML works as written (incl. typos `knowlege`, `skils` and shifted indentation) | ✅ (read leniently, with a warning) | [#8](https://github.com/GFGMNET/Workspace/issues/8) |
+| R10 | Full YAML support (anchors, aliases, merge keys, several documents, …) | ✅ | [#12](https://github.com/GFGMNET/Workspace/issues/12) |
 
 ## Building blocks (feature types)
 
@@ -26,7 +26,7 @@ This is every requirement for Project Workspace, in the order it was raised. It 
 | B1 | Wiki: Markdown pages with search | ✅ v0.1 | |
 | B2 | Knowledge base | ✅ v0.1 | |
 | B3 | Picture gallery | ✅ v0.1 | |
-| B4 | Gallery sorting: by date (photo date), name, size; group by album, month, year | ✅ | #16 |
+| B4 | Gallery sorting: by date (photo date), name, size; group by album, month, year | ✅ | [#16](https://github.com/GFGMNET/Workspace/issues/16) |
 | B5 | Skills: `SKILL.md` files for agents | ✅ v0.1 | |
 | B6 | MCP connections | ✅ v0.1 | |
 | B7 | Kanban board | ✅ v0.1 | |
@@ -34,48 +34,48 @@ This is every requirement for Project Workspace, in the order it was raised. It 
 | B9 | Org chart | ✅ v0.1 | |
 | B10 | Map: offline image with pins | ✅ v0.1 | |
 | B11 | Calendar | ✅ v0.1 | |
-| B12 | Chat window that uses Claude CLI | ✅ v0.1 · real-CLI test open | #9 |
+| B12 | Chat window that uses Claude CLI | ✅ v0.1 · real-CLI test open | [#9](https://github.com/GFGMNET/Workspace/issues/9) |
 | B13 | Chat permissions defined per project | ✅ v0.1 | |
 | B14 | Tables, lists, cards for records; files | ✅ v0.1 | |
-| B15 | Scripts: create scripts inside a project with a code editor | ✅ | #23 |
-| B16 | GitHub issues of a repository as a feature | ✅ | #28 |
+| B15 | Scripts: create scripts inside a project with a code editor | ✅ | [#23](https://github.com/GFGMNET/Workspace/issues/23) |
+| B16 | GitHub issues of a repository as a feature | ✅ | [#28](https://github.com/GFGMNET/Workspace/issues/28) |
 
 ## Working with projects
 
 | ID | Requirement | Status | Issue |
 |---|---|---|---|
-| W1 | Project overview page (counts, coming up, open tasks, recent changes) | ✅ | #18 |
-| W2 | Paste and drop pictures into wiki pages | ✅ | #20 |
-| W3 | Links between features + "mentioned in" | ✅ | #19 |
-| W4 | Explorer to view all files of the projects (and the whole workspace) | ✅ | #22 |
-| W5 | Open projects and files in VS Code | ✅ | #21 |
-| W6 | Full VS Code inside the app (browser VS Code via `code serve-web`, or code-server / OpenVSCode Server) | ✅ | #24 |
-| W6a | VS Code tab must work without changing browser settings (served through the app's own address) | ✅ · to re-test on Windows | #30 |
-| W7 | Collapsible left sidebar | ✅ | #15 |
-| W8 | Rename and archive projects in the app; delete = delete the project folder | ✅ | #11 |
-| W9 | Answer chat permission prompts inline | 📋 | #10 |
+| W1 | Project overview page (counts, coming up, open tasks, recent changes) | ✅ | [#18](https://github.com/GFGMNET/Workspace/issues/18) |
+| W2 | Paste and drop pictures into wiki pages | ✅ | [#20](https://github.com/GFGMNET/Workspace/issues/20) |
+| W3 | Links between features + "mentioned in" | ✅ | [#19](https://github.com/GFGMNET/Workspace/issues/19) |
+| W4 | Explorer to view all files of the projects (and the whole workspace) | ✅ | [#22](https://github.com/GFGMNET/Workspace/issues/22) |
+| W5 | Open projects and files in VS Code | ✅ | [#21](https://github.com/GFGMNET/Workspace/issues/21) |
+| W6 | Full VS Code inside the app (browser VS Code via `code serve-web`, or code-server / OpenVSCode Server) | ✅ | [#24](https://github.com/GFGMNET/Workspace/issues/24) |
+| W6a | VS Code tab must work without changing browser settings (served through the app's own address) | ✅ · to re-test on Windows | [#30](https://github.com/GFGMNET/Workspace/issues/30) |
+| W7 | Collapsible left sidebar | ✅ | [#15](https://github.com/GFGMNET/Workspace/issues/15) |
+| W8 | Rename and archive projects in the app; delete = delete the project folder | ✅ | [#11](https://github.com/GFGMNET/Workspace/issues/11) |
+| W9 | Answer chat permission prompts inline | 📋 | [#10](https://github.com/GFGMNET/Workspace/issues/10) |
 | W10 | Version history with git inside the app | ❌ not wanted: git is only for developing the tool | |
-| W11 | A project can live in an existing folder (`location:`), e.g. a git clone | ✅ | #27 |
-| W12 | Manage this workspace itself as a project (example *Workspace (development)*) | ✅ | #29 |
+| W11 | A project can live in an existing folder (`location:`), e.g. a git clone | ✅ | [#27](https://github.com/GFGMNET/Workspace/issues/27) |
+| W12 | Manage this workspace itself as a project (example *Workspace (development)*) | ✅ | [#29](https://github.com/GFGMNET/Workspace/issues/29) |
 
 ## Delivery and operations
 
 | ID | Requirement | Status | Issue |
 |---|---|---|---|
 | D1 | Connect via Claude CLI and different MCP servers | ✅ v0.1 | |
-| D2 | Runs like a real application, nothing to install (portable `ProjectWorkspace.exe`) | ✅ built · to test on Windows | #1 |
-| D3 | The .exe is built automatically by GitHub (workflow *Build Windows app*, by hand or with every release) | ✅ | #1 |
-| D4 | The git repository is only for developing the tool; live installations never use git and update by downloading a new version | ✅ | #17 |
-| D5 | Client data is kept separate from the program, so updates never overwrite it | ✅ | #17 |
-| D6 | `start.bat` must not open the browser before the app is ready | ✅ | #14 |
+| D2 | Runs like a real application, nothing to install (portable `ProjectWorkspace.exe`) | ✅ built · to test on Windows | [#1](https://github.com/GFGMNET/Workspace/issues/1) |
+| D3 | The .exe is built automatically by GitHub (workflow *Build Windows app*, by hand or with every release) | ✅ | [#1](https://github.com/GFGMNET/Workspace/issues/1) |
+| D4 | The git repository is only for developing the tool; live installations never use git and update by downloading a new version | ✅ | [#17](https://github.com/GFGMNET/Workspace/issues/17) |
+| D5 | Client data is kept separate from the program, so updates never overwrite it | ✅ | [#17](https://github.com/GFGMNET/Workspace/issues/17) |
+| D6 | `start.bat` must not open the browser before the app is ready | ✅ | [#14](https://github.com/GFGMNET/Workspace/issues/14) |
 | D7 | Track improvements and bugs as GitHub issues | ✅ ongoing | |
 | D8 | The design document lives in the repo so anyone can rebuild the tool | ✅ | [DESIGN.md](Design) |
 | D9 | Requirements tracked in this file | ✅ ongoing | |
-| D10 | Licence for the repository: MIT | ✅ | #13 |
-| D11 | Getting started guide | ✅ | #25 · [GETTING-STARTED.md](Getting-Started) |
-| D12 | Wiki on the GitHub page (generated from `docs/`, published by a GitHub Action) | ✅ · first page must be created once on GitHub | #25 |
-| D13 | The app checks GitHub once a week for a new version and asks the user to update (release notes, *Update now / Later / Skip*) | ✅ | #26 |
-| D14 | New versions are published as GitHub releases by a GitHub Action when a version tag is pushed | ✅ | #26 |
+| D10 | Licence for the repository: MIT | ✅ | [#13](https://github.com/GFGMNET/Workspace/issues/13) |
+| D11 | Getting started guide | ✅ | [#25](https://github.com/GFGMNET/Workspace/issues/25) · [GETTING-STARTED.md](Getting-Started) |
+| D12 | Wiki on the GitHub page (generated from `docs/`, published by a GitHub Action) | ✅ · first page must be created once on GitHub | [#25](https://github.com/GFGMNET/Workspace/issues/25) |
+| D13 | The app checks GitHub once a week for a new version and asks the user to update (release notes, *Update now / Later / Skip*) | ✅ | [#26](https://github.com/GFGMNET/Workspace/issues/26) |
+| D14 | New versions are published as GitHub releases by a GitHub Action when a version tag is pushed | ✅ | [#26](https://github.com/GFGMNET/Workspace/issues/26) |
 | D15 | Wiki: a details page per feature with all its options | ✅ | |
 | D16 | Link to the wiki inside the app (sidebar, Help on every feature) | ✅ | |
 

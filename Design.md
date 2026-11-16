@@ -285,7 +285,7 @@ Vanilla JavaScript with no build step and no framework.
 - `views.js`: one render function per layout.
 - `app.js`: sidebar, routing, home, project page, features, new project, search and live refresh.
 
-Screens (from the accepted mockup, issue #2):
+Screens (from the accepted mockup, issue [#2](https://github.com/GFGMNET/Workspace/issues/2)):
 
 1. **Workspace home:** project cards with feature chips and counts.
 2. **Project page:** an **Overview** tab first (a tile per feature with its count, *coming up* in the next 30 days from every date field, open Kanban tasks with overdue ones marked, recently changed items; hide it with `overview: false` in project.yaml), then a tab per feature from `project.yaml`, a note saying which `features/*.yaml` defines it, and a `project.yaml` tab with an editor.
@@ -303,7 +303,7 @@ Screens (from the accepted mockup, issue #2):
 
 ## 7b. Updates
 
-Live installations never use git; they are updated from **GitHub Releases** (#26).
+Live installations never use git; they are updated from **GitHub Releases** ([#26](https://github.com/GFGMNET/Workspace/issues/26)).
 
 - **Weekly check:** the server asks `https://api.github.com/repos/GFGMNET/Workspace/releases/latest` (public, no login, nothing sent about the client) at most once a week, and the UI shows the result. The last check, the latest release, *skip* and *later* are stored in `data/.workspace.json`. Turn checking off with `updates: check: false` in `data/settings.yaml`; `updates: repo:` points to another repository.
 - **Banner:** *Version X is available* · **What's new** (the release notes) · **Update now** · **Later** (a week) · **Skip this version**. The sidebar shows the version and a dot when an update is waiting; *v… · Updates* opens the same dialog with *Check now*.
@@ -375,13 +375,13 @@ Values follow YAML 1.2, so `2026-11-18`, `00:11:22:33:44:55` and `yes` stay text
 | Diagram | Mermaid text |
 | Chat | Claude CLI in the project folder; permissions per project |
 | Theme | Light, dark, or follow the OS |
-| App format | Node.js + browser; portable Windows exe built by GitHub Actions (#1) |
-| Licence | MIT (#13) |
-| Updates | Program and client data are separate (`data/`) (#17); weekly check of GitHub Releases with one-click update, backup and restart (#26) |
+| App format | Node.js + browser; portable Windows exe built by GitHub Actions ([#1](https://github.com/GFGMNET/Workspace/issues/1)) |
+| Licence | MIT ([#13](https://github.com/GFGMNET/Workspace/issues/13)) |
+| Updates | Program and client data are separate (`data/`) ([#17](https://github.com/GFGMNET/Workspace/issues/17)); weekly check of GitHub Releases with one-click update, backup and restart ([#26](https://github.com/GFGMNET/Workspace/issues/26)) |
 | Dependencies | None to install: Mermaid, highlight.js and yaml are bundled |
-| YAML | Full YAML 1.2 (bundled library) with a lenient fallback and a warning for non-standard files (#12) |
-| Documentation | Getting started guide + GitHub wiki generated from `docs/` (#25) |
-| Developing the tool | It can manage itself: the example project *Workspace (development)* uses `location: "{install}"` with docs, scripts, GitHub issues, chat and a *release* skill (#27–#29) |
+| YAML | Full YAML 1.2 (bundled library) with a lenient fallback and a warning for non-standard files ([#12](https://github.com/GFGMNET/Workspace/issues/12)) |
+| Documentation | Getting started guide + GitHub wiki generated from `docs/` ([#25](https://github.com/GFGMNET/Workspace/issues/25)) |
+| Developing the tool | It can manage itself: the example project *Workspace (development)* uses `location: "{install}"` with docs, scripts, GitHub issues, chat and a *release* skill ([#27](https://github.com/GFGMNET/Workspace/issues/27)–#29) |
 
 ## 9. Rebuilding it
 
