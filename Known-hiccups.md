@@ -7,13 +7,13 @@ Before you report something, look here first: maybe it is already known.
 
 ## The list
 
-<!-- hiccups:start -->
-| Hiccup | Reported | Status | What happened |
+<!-- list:start -->
+| Issue | Reported | Status | What happened |
 |---|---|---|---|
-| — | | | No hiccups reported. |
+| — | | | Nothing listed right now. |
 
 *As of 2026-11-25 — updated once a day, newest first.*
-<!-- hiccups:end -->
+<!-- list:end -->
 
 Good to know:
 - The maintainer decides whether a report is a bug or a hiccup. Hiccups never delay a release.
