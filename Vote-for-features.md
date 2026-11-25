@@ -19,7 +19,6 @@ To take a vote back, click your 👍 or 👎 again. In the GitHub app on a phone
 | Idea | 👍 | 👎 | What it would do |
 |---|---|---|---|
 | [Skills from the internet](https://github.com/GFGMNET/Workspace/issues/118) | 1 | 0 | In the Skills tab of a project you paste the link of a skill — from skills.rest, skills.sh or GitHub. |
-| [Integration of Discord](https://github.com/GFGMNET/Workspace/issues/119) | 0 | 0 | Integrate Chat Window in to Workspace app |
 
 *Votes as of 2026-11-25 — updated once a day, most wanted first.*
 <!-- votes:end -->
