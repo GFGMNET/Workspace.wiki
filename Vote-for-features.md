@@ -19,6 +19,7 @@ To take a vote back, click your 👍 or 👎 again. In the GitHub app on a phone
 | Idea | 👍 | 👎 | What it would do |
 |---|---|---|---|
 | [Skills from the internet](https://github.com/GFGMNET/Workspace/issues/118) | 1 | 0 | In the Skills tab of a project you paste the link of a skill — from skills.rest, skills.sh or GitHub. |
+| [A .gitignore in every new project](https://github.com/GFGMNET/Workspace/issues/124) | 0 | 0 | Every new project gets a ready .gitignore file automatically, so a project can be put on Git without your chats, deleted items and personal settings. |
 | [Working together in a shared folder](https://github.com/GFGMNET/Workspace/issues/122) | 0 | 0 | Several people work in the same shared data folder (OneDrive, network drive) at the same time without losing each other's changes. |
 
 *Votes as of 2026-11-25 — updated once a day, most wanted first.*
