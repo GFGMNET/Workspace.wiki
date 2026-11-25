@@ -10,6 +10,7 @@ Before you report a bug, look here first: maybe it is already known.
 <!-- list:start -->
 | Issue | Reported | Status | What happened |
 |---|---|---|---|
+| [Update check reads only three version numbers — urgent fix 1.0.0.1 would not be offered](https://github.com/GFGMNET/Workspace/issues/123) | 2026-11-25 | fixed (v1.0 (Rust)) | Found 2026-11-25 while checking the version names for the 1.0.1 betas. |
 | [Text features with layout: list have no search bar (search: true ignored)](https://github.com/GFGMNET/Workspace/issues/108) | 2026-11-24 | fixed (v1.0 (Rust)) | Found by the maintainer (2026-11-24): a new feature "Notes" with stores: markdown, layout: list, search: true showed no search bar. |
 | [VS Code tab: sometimes black, sometimes "VS Code did not start" (port in use, os error 10048)](https://github.com/GFGMNET/Workspace/issues/104) | 2026-11-24 | fixed (v1.0 (Rust)) | Reported by the maintainer with beta 0.9.1.4: clicking VS Code sometimes shows a black window, sometimes "VS Code did not start" with *error could not start … |
 | [Two 'Issues' features after updating (old github + new issue)](https://github.com/GFGMNET/Workspace/issues/99) | 2026-11-23 | fixed (v1.0 (Rust)) | Maintainer, 2026-11-23, beta 0.9.1.3: the Features list shows Issues twice — the old starter feature github (from 0.x) and the renamed starter feature issue,… |
