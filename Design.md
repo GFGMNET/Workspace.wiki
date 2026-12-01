@@ -42,16 +42,18 @@ Workspace/                   ← the program (the release zip): replaced on upda
     .ide-token               random access token for the in-app VS Code
     .desktop.json  .window.json   desktop app: tray/reminder settings, window size
     features/                what each feature means — one YAML file per feature
+    mcp/                     the MCP folder — one YAML file per MCP (§6, 1.0.2)
+    skills/                  the Skills folder — one folder per skill, with its SKILL.md (§6, 1.0.2)
     templates/               project templates (7f)
     projects/                one folder per project
       _archive/              archived projects
       <project>/
         project.yaml         which features this project has
         <feature folder>/... the content
-        .claude/skills/...   written by the skills feature (read by Claude CLI)
+        .claude/skills/...   written by the skills feature (read by Claude CLI); a named skill of the Skills folder is copied here
         .mcp.json            written by the mcp feature (read by Claude CLI)
         .version-control/    Git copy of the Version Control tab (file list + history)
-        blender/ unity/ …    what Claude makes with an MCP program (programs:)
+        blender/ unity/ …    what Claude makes with an MCP from the MCP folder (named under mcp:)
         .trash/              deleted items end up here (never really deleted)
 ```
 
@@ -105,7 +107,7 @@ Rules:
 |---|---|
 | `name`, `description`, `icon`, `color`, `tags`, `status`, `owner`, `created` | Project information, not features |
 | `hide_tabs: [keys]` | Tabs hidden in this project (feature keys, `overview`, `explorer`, `vscode`) |
-| `programs: [blender, …]` | MCP programs switched on for the chat (§6) |
+| `programs: [blender, …]` | 1.0.1 only: the MCPs of programs. Since 1.0.2 the start moves these names under the feature MCP (§6); the key never becomes a tab |
 | `dashboard:` | The Overview's dashboard blocks (§7, screen 2) |
 | `overview: false` | Hides the built-in Overview tab |
 | `location: <folder>` | The project's content lives in an existing folder (e.g. a git clone). `project.yaml` stays in `data/projects/<slug>/`. Absolute paths, `~`, `{install}` (the program folder) and `{data}` work; relative paths are relative to the project's home folder. Feature folders, the Explorer, chat, scripts and the VS Code tab all use this folder, and it is watched for live refresh |
@@ -114,7 +116,7 @@ Rules:
 | empty | Just adds the feature |
 
 - **The folder is the source of truth.** Items that exist on disk appear even if they are not listed in `project.yaml`, so you can drop a `.md` file or a picture into the folder and it shows up.
-- **The app keeps comments in `project.yaml`:** adding a feature appends; `programs:`, `dashboard:` and settings are changed with the comment-keeping update (`yaml::update_mapping`); removing a feature deletes that key's block.
+- **The app keeps comments in `project.yaml`:** adding a feature appends; `dashboard:` and settings are changed with the comment-keeping update (`yaml::update_mapping`); removing a feature deletes that key's block.
 - **An unknown feature key** shows a notice with a button to create that feature.
 
 ## 4. Features: `data/features/<key>.yaml`
@@ -282,18 +284,81 @@ The CLI command is `claude` by default. Set `CLAUDE_COMMAND` to use another path
 
 ### Skills and MCP
 
-- The **skills** feature stores each skill as `.claude/skills/<name>/SKILL.md`, which Claude CLI loads automatically in that folder.
+- The **skills** feature stores each skill as `.claude/skills/<name>/SKILL.md`, which Claude CLI loads automatically in that folder. A skill named like a folder in `data/skills/` is copied from there (see *The Skills folder* below).
 - The **mcp** feature stores each connection as a record and regenerates `.mcp.json` after every change. A stdio server needs `command` + `args`; a remote server needs `url` (`transport: http|sse`).
 - **Open in Claude CLI** copies `cd <project> && claude`, and the same setup applies in the terminal.
 
-### MCP programs (`programs:`, `pw-core::programs`, 1.0.1)
+### The MCP folder (`data/mcp/`, `pw-core::mcps`, 1.0.2 — plan MCP-YAML)
 
-`programs: [blender, unity, unreal, godot, openscad, freecad]` in `project.yaml` (or *Manage → MCP*, `PUT /api/projects/{p}/programs`)
-switches on ready-made MCP servers for the chat. Each turn writes a temporary `--mcp-config` file with those servers
-(Blender `uvx blender-mcp`, Unity `http://localhost:8080/mcp`, Unreal `http://127.0.0.1:8000/mcp`, Godot `uvx godot-ai attach`,
-OpenSCAD `uvx openscad-mcp`, FreeCAD `freecad-mcp` with `FREECAD_MODE=xmlrpc`) and tells Claude in the prompt to save results
-in the project folder named after the program (created by the app). Unknown names give a note in the chat and are ignored.
-Every MCP has a wiki page (`MCP-<Program>.md`) with what it needs and how to connect.
+One YAML file per MCP in `data/mcp/`: `name`, how its MCP server is started (`transport: stdio`, `command`, `args`, `env`) or
+reached (`transport: http|sse`, `url`, `headers`), `keep` (what Claude keeps in the project) and `example`. The file's name is
+the name a project uses and the name of the project folder for the results. The files are read each time they are needed
+(the MCP tab, a chat turn), so a new file is found without a new program or a restart.
+
+- **In a project** the MCPs are named under the feature MCP: a connection that says nothing itself about how it is started or
+  reached takes the file with its name (`mcps::server_entry`, `write_mcp_json`). What a connection says itself counts. Only
+  the named MCPs are used. The item list of the MCP feature marks such a connection with `folder: { name, example, keep, server }`;
+  the card shows "from the MCP folder" and the example.
+- **Each chat turn** writes `.mcp.json` again first, creates the project folder named after each folder MCP the project uses,
+  and tells Claude in the prompt to keep the results there (`keep`). A file that is broken or incomplete is left out; when the
+  project names it, the chat says so in a note.
+- **Keys:** `${secret:name}` in a file becomes `${PW_SECRET_NAME}` in `.mcp.json`, and the turn gets the value as a variable,
+  as for every connection.
+- **The files that come with the app** are in `app/starter/mcp/` (Blender `uvx blender-mcp`, Unity `http://localhost:8080/mcp`,
+  Unreal `http://127.0.0.1:8000/mcp`, Godot `uvx godot-ai attach`, OpenSCAD `uvx openscad-mcp`, FreeCAD `freecad-mcp` with
+  `FREECAD_MODE=xmlrpc`, and since the plan HIGGSFIELD Higgsfield's own server `https://mcp.higgsfield.ai/mcp`, which needs a
+  one-time sign-in with the Claude CLI in a terminal). At the start a missing file is added to `data/mcp/`; a file that is there is only replaced when the
+  shipped `version:` is higher (`install_mcp_files`).
+- **From 1.0.1:** there the six were a fixed list in the program, switched on with `programs:` in `project.yaml` (*Manage → MCP*,
+  `PUT /api/projects/{p}/programs` — both gone). At the start `mcps::programs_under_mcp` moves the names under the project's
+  feature MCP: `programs:` is taken out with `yaml::update_mapping`, the names are added as new lines at the end of the `mcp:`
+  part (or as a new part), so no comment is lost. A restored archived project is moved the same way.
+
+Every MCP that comes with the app has a wiki page (`MCP-<Program>.md`) with what it needs and how to connect; `MCP-Add-your-own.md`
+says how to add a file.
+
+### The Skills folder (`data/skills/`, `pw-core::skills`, 1.0.2 — plan SKILLS-FOLDER)
+
+One folder per skill in `data/skills/`, with its `SKILL.md` (the form the Claude CLI uses) and the skill's other files. The
+folder's name (as a slug) is the name a project uses. The folder is read each time it is needed, so a new skill is found
+without a new program or a restart. No skills come with the app.
+
+- **A project names a skill** — a name under `skills:` in `project.yaml`, or "New skill" with that name. The Claude CLI only
+  finds a skill inside the project folder, so the app **copies** the skill into `.claude/skills/<name>/` of that project
+  (`Workspace::sync_skills`). Only the named skills are copied. A name that is not in the folder gets the empty start text,
+  as before.
+- **When it looks:** when a project is set up (`sync_project`), when a skill is made (`create_item`), when the item list of the
+  skills feature is asked for (the Skills tab) and at each chat turn.
+- **What is replaced:** only a skill that is exactly what the app itself put there — the empty start text (`items::skill_stub`,
+  with any title and description), or the last copy. The last copy is remembered next to it in `.from-skills-folder.json`
+  (`{ "files": { "<path>": "<fingerprint>" } }`; the fingerprint is FNV-1a 64 bit plus the length — to see a change, not for
+  security). A skill whose files differ from that note — text changed, a file added or removed — is the project's own and is
+  never touched. So is a skill written in the project when the folder gets one with the same name later.
+- **A change in the folder** (text, a new file, a file that is gone) is copied the next time the app looks. A `.git` folder
+  inside a skill and links are not copied. When a file could not be copied, the note says what is there, and the copy is
+  tried again next time.
+- **No screen changes:** a copied skill is shown like every other skill; the note starts with a dot and is not an item.
+
+The wiki pages `Feature-Skills.md` and `Skills-Add-your-own.md` say how to use the folder.
+
+### "Download default" (`pw-server::defaults`, 1.0.2 — plan DOWNLOAD-DEFAULT)
+
+A button in the MCP tab and one in the Skills tab (`data-defaults="mcp|skills"` in `views.js`; the click is handled in
+`app.js`). `POST /api/defaults/{mcp|skills}` gets the defaults from the app's own repository on GitHub — the repository of the
+update check (`settings.yaml` → `updates: repo:`, normally `GFGMNET/Workspace`), branch `main`:
+
+- **MCPs:** the `*.yaml` files in `app/starter/mcp/` → `data/mcp/`. **Skills:** the folders in `app/starter/skills/` that have a
+  `SKILL.md`, with all their files → `data/skills/<name>/`. (There are no default skills yet.)
+- **The rule** is the one of the start of the app (`Workspace::take_default_mcp`, `take_default_skill`): a default that is
+  missing is added; one that is there is only replaced when the one from the repository has a higher `version:` (for a skill:
+  `version:` in the first part of its `SKILL.md`). Nothing else in the folder is touched; nothing is switched on in a project.
+- **How GitHub is asked:** the folder listing through the API (`/repos/<repo>/contents/<path>?ref=main`, no sign-in), each
+  file from the listing's `download_url` — only when that is GitHub's own address for files
+  (`https://raw.githubusercontent.com/`). Limits: 1 MB per file, 200 files and 4 folder levels per skill. In the tests
+  `UPDATE_API` points to a stand-in.
+- **The answer** has a short `message` for the screen ("Default MCPs: 2 new (…), 1 updated (…).", "Everything is up to
+  date.", "There are no default skills yet."). GitHub not reachable → 502, too many requests → 429, each with a short text;
+  nothing is changed then.
 
 ### LM Studio (`engine: lmstudio`, 1.0.1)
 
@@ -329,7 +394,7 @@ It binds to `127.0.0.1:4321` (next free port if taken; override with `PORT`). Th
 | `GET/POST /api/builtin-features`, `DELETE /api/feature-notes` | restore built-in features, clear the update notices (§4b) |
 | `GET/POST /api/projects`, `GET/PATCH/DELETE /api/projects/<p>` | projects (PATCH `{name, folder}` = rename) |
 | `PUT /api/projects/<p>/yaml` | save project.yaml (validated) |
-| `PUT /api/projects/<p>/programs`, `PUT /api/projects/<p>/dashboard` | MCP programs, dashboard blocks |
+| `PUT /api/projects/<p>/dashboard` | dashboard blocks |
 | `POST /api/projects/<p>/features`, `POST …/features/<k>/use-new` | add a feature, switch a tab to the new built-in version |
 | `GET /api/projects/<p>/overview`, `…/index`, `…/backlinks?feature=&id=` | overview, every linkable item, "mentioned in" |
 | `POST /api/examples` | add the example projects |
@@ -511,7 +576,7 @@ Values follow YAML 1.2, so `2026-11-18`, `00:11:22:33:44:55` and `yes` stay text
 | Building blocks | pages, cards, list, journal, book, notes, board, table, blog, grid, files, code, kanban, calendar, orgchart, map, diagram, chat, issues, tickets, comfyui, vcs |
 | Map | Offline image with pins |
 | Diagram | Mermaid text |
-| Chat | Claude CLI (or LM Studio) in the project folder; permissions per project; MCP programs per project |
+| Chat | Claude CLI (or LM Studio) in the project folder; permissions per project; MCPs from the MCP folder per project |
 | Theme | Light, dark, or follow the OS |
 | App format | Rust + Tauri desktop app for Windows 11 x64 and Linux x64, built by GitHub Actions; `workspace-server` for machines without a desktop. No macOS, no arm64, no Windows 10 ([#56](https://github.com/GFGMNET/Workspace/issues/56), [#64](https://github.com/GFGMNET/Workspace/issues/64), [#73](https://github.com/GFGMNET/Workspace/issues/73)) |
 | Licence | MIT ([#13](https://github.com/GFGMNET/Workspace/issues/13)) |
@@ -602,11 +667,13 @@ Side effects: downloads of about 10–20 MB instead of 120–157 MB, less memory
 crates/
   pw-core     yaml (+ lenient reader, comment-keeping updates), workspace (features, projects, STORES, layouts, META_KEYS),
               items (all storage types, uploads, photo dates, media), files (explorer), links (search, backlinks, overview, due),
-              projects (create, rename, archive, templates, programs, dashboard), secrets (AES-256-GCM; DPAPI / keyring),
-              builtin (restore and update built-in features), programs (the MCP programs)
+              projects (create, rename, archive, templates, dashboard), secrets (AES-256-GCM; DPAPI / keyring),
+              builtin (restore and update built-in features, the MCP files that come with the app), mcps (the MCP folder),
+              skills (the Skills folder)
   pw-server   axum + tokio: routes (lib.rs); live refresh (live.rs); chat (Claude CLI + permission helper, LM Studio);
               VS Code proxy incl. WebSockets (ide.rs); updater; GitHub + Forgejo issues (github.rs); GLPI (glpi.rs);
-              ComfyUI (comfyui.rs); Version Control (vcs.rs); help (help.rs); the workspace MCP server (mcp.rs).
+              ComfyUI (comfyui.rs); Version Control (vcs.rs); help (help.rs); the workspace MCP server (mcp.rs);
+              "Download default" for MCPs and skills (defaults.rs).
               Binary: workspace-server (no window, no WebKitGTK needed)
   pw-app      Tauri 2: window on http://localhost:<port>, tray, reminders, autostart, single instance, window size;
               no Tauri IPC commands for the page (capabilities: none). Binary: Workspace.exe / workspace
