@@ -39,7 +39,7 @@ Before you report a bug, look here first: maybe it is already known.
 | [Org chart: initials in avatars invisible](https://github.com/GFGMNET/Workspace/issues/4) | 2026-11-13 | fixed | Found while testing v0.1 and fixed in cbcf8b6. |
 | [Menu button visible on desktop](https://github.com/GFGMNET/Workspace/issues/3) | 2026-11-13 | fixed | Found while testing v0.1 and fixed in cbcf8b6. |
 
-*As of 2026-12-05 — updated when an issue changes and once a day, newest first.*
+*As of 2026-12-06 — updated when an issue changes and once a day, newest first.*
 <!-- list:end -->
 
 Good to know:
