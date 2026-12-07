@@ -34,7 +34,7 @@ so you do it once in a terminal:
 
 ## Use it
 
-Open the **Chat** tab and write what you want. The app gives Claude the Higgsfield MCP and tells it to keep
+Open the **Chat** tab and write what you want. The app gives LLM the Higgsfield MCP and tells it to keep
 the images and videos in the folder **`higgsfield/`** of your project.
 
 Claude asks before it uses the Higgsfield tools (unless the chat's `permissions:` say otherwise). Each use can cost credits.
