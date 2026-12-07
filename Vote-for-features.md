@@ -18,7 +18,6 @@ To take a vote back, click your 👍 or 👎 again. In the GitHub app on a phone
 <!-- votes:start -->
 | Idea | 👍 | 👎 | What it would do |
 |---|---|---|---|
-| [A .gitignore in every new project](https://github.com/GFGMNET/Workspace/issues/124) | 1 | 0 | Every new project gets a ready .gitignore file automatically, so a project can be put on Git without your chats, deleted items and personal settings. |
 | [Working together in a shared folder](https://github.com/GFGMNET/Workspace/issues/122) | 1 | 0 | Several people work in the same shared data folder (OneDrive, network drive) at the same time without losing each other's changes. |
 
 *Votes as of 2026-12-07 — updated once a day, most wanted first.*

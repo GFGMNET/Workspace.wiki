@@ -66,6 +66,7 @@ This is every requirement for Project Workspace, in the order it was raised. It 
 | ID | Requirement | Status | Issue |
 |---|---|---|---|
 | B30 | Folders: the project says where a feature or an MCP saves (`folder:` in project.yaml); the same folder is shared; Files and Scripts use the project's own folder | 🚧 built for 1.0.3, not released — docs/plans/FOLDERS.md | |
+| B31 | A `.gitignore` in every new project (blank, from a template, example projects): chats, deleted items, the Version Control copy and personal Claude settings stay out of Git; never changed afterwards | 🚧 built for 1.0.3, not released — docs/plans/GITIGNORE.md | [#124](https://github.com/GFGMNET/Workspace/issues/124) |
 | W1 | Project overview page (counts, coming up, open tasks, recent changes) | ✅ — from 1.0.3 as blocks of the dashboard (B26a) | [#18](https://github.com/GFGMNET/Workspace/issues/18) |
 | W2 | Paste and drop pictures into wiki pages | ✅ | [#20](https://github.com/GFGMNET/Workspace/issues/20) |
 | W3 | Links between features + "mentioned in" | ✅ | [#19](https://github.com/GFGMNET/Workspace/issues/19) |
