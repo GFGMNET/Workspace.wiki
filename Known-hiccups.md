@@ -10,7 +10,7 @@ Before you report something, look here first: maybe it is already known.
 <!-- list:start -->
 | Issue | Reported | Status | What happened |
 |---|---|---|---|
-| [Update: black windows and a wait of about 10 minutes](https://github.com/GFGMNET/Workspace/issues/134) | 2026-12-08 | open | After Update now the app closes and a black window with no content appears, then a second black window that stays for about 10 minutes before the app starts … |
+| — | | | Nothing listed right now. |
 
 *As of 2026-12-08 — updated when an issue changes and once a day, newest first.*
 <!-- list:end -->
