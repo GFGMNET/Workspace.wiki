@@ -20,7 +20,7 @@ To take a vote back, click your 👍 or 👎 again. In the GitHub app on a phone
 |---|---|---|---|
 | [Working together in a shared folder](https://github.com/GFGMNET/Workspace/issues/122) | 1 | 0 | Several people work in the same shared data folder (OneDrive, network drive) at the same time without losing each other's changes. |
 
-*Votes as of 2026-12-07 — updated once a day, most wanted first.*
+*Votes as of 2026-12-08 — updated once a day, most wanted first.*
 <!-- votes:end -->
 
 Good to know:
