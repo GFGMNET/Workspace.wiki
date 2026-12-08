@@ -10,7 +10,7 @@ Before you report a bug, look here first: maybe it is already known.
 <!-- list:start -->
 | Issue | Reported | Status | What happened |
 |---|---|---|---|
-| [Update: black windows and a wait of about 10 minutes](https://github.com/GFGMNET/Workspace/issues/134) | 2026-12-08 | open | After Update now the app closes and a black window with no content appears, then a second black window that stays for about 10 minutes before the app starts … |
+| [Update: black windows and a wait of about 10 minutes](https://github.com/GFGMNET/Workspace/issues/134) | 2026-12-08 | fixed | After Update now the app closes and a black window with no content appears, then a second black window that stays for about 10 minutes before the app starts … |
 | [Update check reads only three version numbers — urgent fix 1.0.0.1 would not be offered](https://github.com/GFGMNET/Workspace/issues/123) | 2026-11-25 | fixed (v1.0 (Rust)) | Found 2026-11-25 while checking the version names for the 1.0.1 betas. |
 | [Text features with layout: list have no search bar (search: true ignored)](https://github.com/GFGMNET/Workspace/issues/108) | 2026-11-24 | fixed (v1.0 (Rust)) | Found by the maintainer (2026-11-24): a new feature "Notes" with stores: markdown, layout: list, search: true showed no search bar. |
 | [VS Code tab: sometimes black, sometimes "VS Code did not start" (port in use, os error 10048)](https://github.com/GFGMNET/Workspace/issues/104) | 2026-11-24 | fixed (v1.0 (Rust)) | Reported by the maintainer with beta 0.9.1.4: clicking VS Code sometimes shows a black window, sometimes "VS Code did not start" with *error could not start … |
