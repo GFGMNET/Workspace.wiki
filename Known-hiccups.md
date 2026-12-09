@@ -12,7 +12,7 @@ Before you report something, look here first: maybe it is already known.
 |---|---|---|---|
 | — | | | Nothing listed right now. |
 
-*As of 2026-12-08 — updated when an issue changes and once a day, newest first.*
+*As of 2026-12-09 — updated when an issue changes and once a day, newest first.*
 <!-- list:end -->
 
 Good to know:
