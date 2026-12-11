@@ -263,7 +263,7 @@ Claude always works inside the project's own folder, so it sees that project's f
 
 ### Chat feature
 
-The chat works with any LLM (plan ANY-LLM, 1.0.5): `engine: claude` (default) runs Claude CLI as below; `engine: llm` (and
+The chat works with any LLM (plan ANY-LLM, 1.0.4.1): `engine: claude` (default) runs Claude CLI as below; `engine: llm` (and
 `engine: lmstudio`) goes through the app — see *Any LLM* below.
 
 With Claude, for each message the server runs:
@@ -290,7 +290,7 @@ The CLI command is `claude` by default. Set `CLAUDE_COMMAND` to use another path
 
 ### Skills and MCP
 
-- The **skills** feature (`for_llm: skills`; the old name `for_claude` still works — `normalize_feature` fills in both) stores each skill as `<folder>/<name>/SKILL.md`. The folder is `skills/` for `for_llm` and `.claude/skills/` for the old `for_claude` (projects made before 1.0.5). Claude CLI only looks in `.claude/skills/`, so before a Claude turn `mirror_skills_for_claude` copies the skills there, each copy marked with `.workspace-copy` (only marked folders are replaced or removed). Any other LLM gets the list of skills (name, description, path) in its system message and reads a `SKILL.md` with `read_file` (`project_skill_list`). A skill named like a folder in `data/skills/` is copied from there (see *The Skills folder* below).
+- The **skills** feature (`for_llm: skills`; the old name `for_claude` still works — `normalize_feature` fills in both) stores each skill as `<folder>/<name>/SKILL.md`. The folder is `skills/` for `for_llm` and `.claude/skills/` for the old `for_claude` (projects made before 1.0.4.1). Claude CLI only looks in `.claude/skills/`, so before a Claude turn `mirror_skills_for_claude` copies the skills there, each copy marked with `.workspace-copy` (only marked folders are replaced or removed). Any other LLM gets the list of skills (name, description, path) in its system message and reads a `SKILL.md` with `read_file` (`project_skill_list`). A skill named like a folder in `data/skills/` is copied from there (see *The Skills folder* below).
 - The **mcp** feature (`for_llm: mcp`, old name `for_claude`) stores each connection as a record and regenerates `.mcp.json` after every change. A stdio server needs `command` + `args`; a remote server needs `url` (`transport: http|sse`). Claude CLI reads `.mcp.json` itself; for any other LLM the app is the MCP client (`pw-server::mcp_client`, see *Any LLM*).
 - **Open in Claude CLI** copies `cd <project> && claude`, and the same setup applies in the terminal.
 
@@ -366,7 +366,7 @@ update check (`settings.yaml` → `updates: repo:`, normally `GFGMNET/Workspace`
   date.", "There are no default skills yet."). GitHub not reachable → 502, too many requests → 429, each with a short text;
   nothing is changed then.
 
-### Any LLM (`engine: llm`, 1.0.5 — plan ANY-LLM)
+### Any LLM (`engine: llm`, 1.0.4.1 — plan ANY-LLM)
 
 Any LLM that speaks the common chat API, by `url:`, `model:` and `token:` (a secret, `${secret:llm_token}`; sent as
 `Authorization: Bearer …`; a still unresolved placeholder = "the token is missing", nothing is sent). `chat_endpoint`
@@ -380,9 +380,17 @@ makes the address: a URL ending in `/chat/completions` as it is, a host only + `
   `.mcp.json` names) or reaches each http server (Streamable HTTP: POST, the answer as JSON or as an event stream,
   `Mcp-Session-Id` kept), says `initialize` and lists the tools. The model sees them as `mcp__<server>__<tool>` (letters,
   digits, `_`, `-`, at most 64 characters); an MCP tool always asks ("Always allow" counts), runs up to 10 minutes and
-  can be stopped. A server that can't start, answers with an error or uses the old `sse` way is named in a note at the top
-  of the answer. The servers are stopped when the answer ends (`kill_on_drop`). Higgsfield's sign-in (OAuth) runs through
-  Claude CLI only, so it can't be used by another LLM yet;
+  can be stopped. The older `sse` way works too (an event stream the server keeps open; it names the address for the messages first). A
+  server that can't start or answers with an error is named in a note at the top of the answer. The servers are stopped
+  when the answer ends (`kill_on_drop`);
+- an http MCP that answers 401 gets the app's own login (`mcp_login.rs`, the MCP standard's OAuth): the MCP's protected
+  resource metadata names its login server; the app registers itself there once (secret `mcp-client.<name>`), opens the
+  login page with PKCE (S256) in the browser and shows the link in the chat; the browser comes back to
+  `GET /api/mcp-login/callback`, the app gets the pass and keeps it as the secret `mcp-login.<name>` (access, refresh,
+  expiry), sends it as `Authorization: Bearer …` and renews it when it runs out;
+- pictures an MCP tool sends (`image` content) go to the model as one user message with `image_url` parts after the tool
+  results; a model that turns that down (400/422/500) gets the request again without them and a short note; pictures are
+  not kept in the chat file;
 - the chat file says `engine: llm`.
 
 ### LM Studio (`engine: lmstudio`, 1.0.1)
