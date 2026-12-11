@@ -15,7 +15,7 @@ Security holes are closed as soon as possible, with an urgent fix version if nee
 | [Security: url 2.5.8 → 2.5.9 (RUSTSEC-2026-0592)](https://github.com/GFGMNET/Workspace/issues/106) | 2026-11-24 | fixed (v1.0 (Rust)) | The Rust security check (cargo-deny) has failed since 2026-11-23: url 2.5.8 has a known problem (stack overflow in Url::origin() with many nested blob: addre… |
 | [Dependabot: glib 0.18.5 (GHSA-wrw7-89jp-8q8g, moderate) — wait for Tauri](https://github.com/GFGMNET/Workspace/issues/81) | 2026-11-20 | not fixed — see the issue for why | Dependabot alert #1: glib 0.18.5 is affected by GHSA-wrw7-89jp-8q8g / RUSTSEC-2024-0429 (unsoundness in VariantStrIter), fixed in 0.20.0. |
 
-*As of 2026-12-09 — updated when an issue changes and once a day, newest first.*
+*As of 2026-12-11 — updated when an issue changes and once a day, newest first.*
 <!-- list:end -->
 
 Good to know:
