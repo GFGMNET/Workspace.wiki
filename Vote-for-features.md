@@ -20,7 +20,7 @@ To take a vote back, click your 👍 or 👎 again. In the GitHub app on a phone
 |---|---|---|---|
 | — | | | No open ideas right now. |
 
-*Votes as of 2026-12-16 — updated once a day, most wanted first.*
+*Votes as of 2026-12-17 — updated once a day, most wanted first.*
 <!-- votes:end -->
 
 Good to know:
